@@ -6,7 +6,7 @@ import { SkillsPanorama3D } from './SkillsPanorama3D'
 export function PortfolioSections() {
   return (
     <main className="relative z-10">
-      {/* HERO — Left text column, completely open RIGHT stage for the Arc Reactor */}
+      {/* Hero */}
       <section
         id="hero"
         className="relative min-h-[100svh] flex flex-col justify-between px-6 md:px-12 py-10 md:py-12 mx-auto max-w-[1280px]"
@@ -18,17 +18,12 @@ export function PortfolioSections() {
 
         <div className="my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
-            <p className="font-mono-meta text-xs text-[#D9A441] mb-3">
-              {profile.shortGreeting}
-            </p>
-
-            {/* React Bits TechText interactive wordmark */}
             <div className="w-full h-[130px] sm:h-[170px] md:h-[200px] text-[#F4F4F5] -ml-1">
               <TechText
                 text={profile.name}
-                fontFamily="IBM Plex Sans"
+                fontFamily="Space Grotesk"
                 fontWeight={600}
-                fontSize={120}
+                fontSize={122}
                 letterSpacing={-0.045}
                 align="left"
                 color="#F4F4F5"
@@ -47,7 +42,7 @@ export function PortfolioSections() {
               />
             </div>
 
-            <h1 className="mt-2 text-2xl sm:text-3xl md:text-4xl font-medium tracking-[-0.02em] text-[#F4F4F5]">
+            <h1 className="font-display mt-2 text-3xl sm:text-4xl md:text-[2.75rem] font-medium leading-[1.08] text-[#F4F4F5]">
               {profile.headline}
             </h1>
 
@@ -74,13 +69,10 @@ export function PortfolioSections() {
           <div className="hidden lg:block lg:col-span-5" aria-hidden="true" />
         </div>
 
-        <div className="flex items-center justify-between font-mono-meta text-xs text-[#988F91]">
-          <span>Scroll to disassemble the Arc Reactor</span>
-          <span className="hidden sm:inline">{profile.college}</span>
-        </div>
+        <div className="h-4" aria-hidden="true" />
       </section>
 
-      {/* ABOUT — Left glass panel, completely open RIGHT stage for the Arc Reactor */}
+      {/* About */}
       <section
         id="about"
         className="mx-auto max-w-[1280px] px-6 md:px-12 py-24 md:py-32"
@@ -88,7 +80,7 @@ export function PortfolioSections() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 gsap-reveal glass-panel rounded-2xl p-8 sm:p-10">
             <p className="font-mono-meta text-xs text-[#D9A441] mb-3">About</p>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F4F5]">
+            <h2 className="font-display text-3xl sm:text-[2.5rem] font-medium leading-[1.1] text-[#F4F4F5]">
               Student by day, builder by night
             </h2>
 
@@ -98,9 +90,9 @@ export function PortfolioSections() {
               ))}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-6 text-xs text-[#D4D0D0]">
-              <span>Computer Engineering Diploma</span>
-              <span className="text-[#988F91]">·</span>
+            <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-4 text-xs text-[#988F91]">
+              <span>{profile.role}</span>
+              <span>·</span>
               <span>Physics enthusiast</span>
             </div>
           </div>
@@ -109,89 +101,74 @@ export function PortfolioSections() {
         </div>
       </section>
 
-      {/* SKILLS CAROUSEL — Full-width open stage so nothing blurs the Arc Reactor */}
+      {/* Skills */}
       <section
         id="skills"
         className="mx-auto max-w-[1280px] px-6 md:px-12 py-16 md:py-20"
       >
         <div className="gsap-reveal rounded-2xl border border-[#D9A441]/18 bg-[#08070A]/92 p-6 sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
-            <div>
-              <p className="font-mono-meta text-xs text-[#FF3B47] mb-2">Skills</p>
-              <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F4F5]">
-                What I work with
-              </h2>
-            </div>
-            <p className="text-sm text-[#988F91] max-w-sm">
-              Drag or use arrow keys to rotate through my core toolkit.
-            </p>
+          <div className="mb-4">
+            <p className="font-mono-meta text-xs text-[#FF3B47] mb-2">Skills</p>
+            <h2 className="font-display text-3xl sm:text-[2.5rem] font-medium leading-[1.1] text-[#F4F4F5]">
+              What I work with
+            </h2>
           </div>
 
           <SkillsPanorama3D />
         </div>
       </section>
 
-      {/* PROJECTS — Stacked cleanly on the LEFT column, Arc Reactor 100% open on the RIGHT */}
+      {/* Projects — Single unified card */}
       <section
         id="projects"
         className="mx-auto max-w-[1280px] px-6 md:px-12 py-24 md:py-32"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="gsap-reveal glass-panel rounded-2xl p-8">
-              <p className="font-mono-meta text-xs text-[#D9A441] mb-3">Projects</p>
-              <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F4F5]">
-                Things I have built
-              </h2>
-            </div>
+          <div className="lg:col-span-6 gsap-reveal glass-panel rounded-2xl p-8 sm:p-10">
+            <p className="font-mono-meta text-xs text-[#D9A441] mb-3">Projects</p>
+            <h2 className="font-display text-3xl sm:text-[2.5rem] font-medium leading-[1.1] text-[#F4F4F5]">
+              Things I have built
+            </h2>
 
-            {projects.map((project) => (
-              <article
-                key={project.id}
-                className="gsap-reveal glass-panel rounded-2xl p-8 transition-colors hover:border-[#D9A441]/45"
-              >
-                <div className="flex items-center justify-between gap-4 font-mono-meta text-xs">
-                  <span className="text-[#FF3B47]">{project.status}</span>
-                  <div className="flex items-center gap-2 text-[#988F91]">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="rounded-md border border-white/10 px-2 py-0.5 text-[11px]">
-                        {tag}
-                      </span>
-                    ))}
+            <div className="mt-8 divide-y divide-white/10 border-t border-white/10">
+              {projects.map((project) => (
+                <article key={project.id} className="py-7 first:pt-7 last:pb-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <h3 className="font-display text-2xl sm:text-[1.75rem] font-medium leading-[1.15] text-[#F4F4F5]">
+                      {project.name}
+                    </h3>
+                    <span className="font-mono-meta text-[11px] text-[#988F91]">
+                      {project.tags.join(' · ')}
+                    </span>
                   </div>
-                </div>
 
-                <h3 className="mt-5 text-2xl sm:text-3xl font-medium tracking-[-0.015em] text-[#F4F4F5]">
-                  {project.name}
-                </h3>
-                <p className="mt-1.5 text-sm text-[#988F91]">{project.tagline}</p>
+                  <p className="mt-1.5 text-sm text-[#D9A441]/90">{project.tagline}</p>
 
-                <p className="mt-4 text-[15px] leading-[1.68] text-[#D4D0D0]">
-                  {project.description}
-                </p>
+                  <p className="mt-3.5 text-[15px] leading-[1.68] text-[#D4D0D0]">
+                    {project.description}
+                  </p>
 
-                {project.href && (
-                  <div className="mt-6 pt-5 border-t border-white/10">
+                  {project.href && (
                     <a
                       href={project.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex items-center gap-2 font-mono-meta text-xs text-[#F4F4F5] transition-colors hover:text-[#D9A441]"
+                      className="group mt-4 inline-flex items-center gap-1.5 font-mono-meta text-xs text-[#F4F4F5] transition-colors hover:text-[#D9A441]"
                     >
                       <span>{project.linkLabel ?? project.href}</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
-                  </div>
-                )}
-              </article>
-            ))}
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
 
           <div className="hidden lg:block lg:col-span-6" aria-hidden="true" />
         </div>
       </section>
 
-      {/* LEARNING — Left glass panel, completely open RIGHT stage for the Arc Reactor */}
+      {/* Learning */}
       <section
         id="learning"
         className="mx-auto max-w-[1280px] px-6 md:px-12 py-24 md:py-32"
@@ -199,7 +176,7 @@ export function PortfolioSections() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-6 gsap-reveal glass-panel rounded-2xl p-8 sm:p-10">
             <p className="font-mono-meta text-xs text-[#D9A441] mb-3">Learning</p>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#F4F4F5]">
+            <h2 className="font-display text-3xl sm:text-[2.5rem] font-medium leading-[1.1] text-[#F4F4F5]">
               How I keep growing
             </h2>
 

@@ -49,7 +49,7 @@ export const profile = {
   phoneHref: 'tel:+919426027727',
   github: 'https://github.com/adi1772009',
   linkedin: 'https://www.linkedin.com/in/aditya-lakhani-055030378',
-  footerNote: 'Built in Jamnagar with Three.js, GSAP, and Arc Reactor 3D.',
+  footerNote: 'Government Polytechnic, Jamnagar',
 }
 
 export const skillCarouselItems: SkillCarouselItem[] = [

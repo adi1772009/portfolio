@@ -23,14 +23,14 @@ export function Footer() {
       <div className="mx-auto max-w-[1280px] px-6 md:px-12 pt-20 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-[#D9A441]/15">
           <div className="lg:col-span-8">
-            <p className="font-mono-meta text-xs text-[#5CE1FF] mb-3">
-              {profile.availability}
+            <p className="font-mono-meta text-xs text-[#D9A441] mb-3">
+              Contact
             </p>
-            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#F4F4F5]">
+            <h2 className="font-display text-3xl sm:text-5xl font-medium leading-[1.06] text-[#F4F4F5]">
               Let&apos;s build something together
             </h2>
             <p className="mt-4 max-w-lg text-[15px] leading-[1.68] text-[#C4C4CC]">
-              If you have an internship, a freelance project, or want to talk code and physics, reach out directly.
+              Internships, freelance work, or a conversation about code and physics.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
