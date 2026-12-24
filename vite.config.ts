@@ -10,4 +10,16 @@ export default defineConfig({
       ignored: ['**/*.zip'],
     },
   },
+  build: {
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'three-vendor': ['three'],
+          'r3f-vendor': ['@react-three/fiber', '@react-three/drei'],
+          'motion-vendor': ['gsap', 'lenis'],
+        },
+      },
+    },
+  },
 })
