@@ -55,6 +55,8 @@ function ArcReactorRig({
   const pointerRef = useRef({ x: 0, y: 0 })
   const smoothScrollRef = useRef(0)
   const smoothXRef = useRef(1.95)
+  const idleSpinRef = useRef(0)
+  const lastScrollValRef = useRef(0)
   const { size } = useThree()
 
   const { assembledRoot, morphEntries, normalizedScale } = useMemo(() => {
@@ -298,6 +300,18 @@ function ArcReactorRig({
       reducedMotion ? 1 : 1 - Math.exp(-dt * 5.0),
     )
 
+    // Track idle time: slowly revolve the Arc Reactor whenever the user stops scrolling
+    const scrollDelta = Math.abs(scrollRef.current - lastScrollValRef.current)
+    lastScrollValRef.current = scrollRef.current
+    if (!reducedMotion && scrollDelta < 0.0002) {
+      idleSpinRef.current += dt * 0.24
+    }
+
+    // Smart space-aware expansion:
+    //   In side columns (limited space) -> compress exploded vertical spread slightly (0.72x)
+    //   In center #reactor-showcase (full screen) -> expand fully (1.0x)
+    const spreadFactor = 0.72 + 0.28 * inShowcase
+
     // Apply staggered mechanical transform for every GLB layer
     const total = Math.max(1, morphEntries.length - 1)
     let closedSum = 0
@@ -310,7 +324,16 @@ function ArcReactorRig({
       const localClosed = reducedMotion ? 1 : clamp01(1 - o + c)
       closedSum += localClosed
 
-      entry.object.position.lerpVectors(entry.openPos, entry.closedPos, localClosed)
+      // Pull openPos closer to closedPos when space is tighter so no layer clips out of its column
+      const openX = THREE.MathUtils.lerp(entry.closedPos.x, entry.openPos.x, spreadFactor)
+      const openY = THREE.MathUtils.lerp(entry.closedPos.y, entry.openPos.y, spreadFactor)
+      const openZ = THREE.MathUtils.lerp(entry.closedPos.z, entry.openPos.z, spreadFactor)
+
+      entry.object.position.set(
+        THREE.MathUtils.lerp(openX, entry.closedPos.x, localClosed),
+        THREE.MathUtils.lerp(openY, entry.closedPos.y, localClosed),
+        THREE.MathUtils.lerp(openZ, entry.closedPos.z, localClosed),
+      )
       entry.object.quaternion.slerpQuaternions(entry.openQuat, entry.closedQuat, localClosed)
       entry.object.scale.lerpVectors(entry.openScale, entry.closedScale, localClosed)
     }
@@ -344,8 +367,9 @@ function ArcReactorRig({
     pivot.position.y = (isNarrow ? 0.15 : 0.06) + footerOffsetY
     pivot.scale.setScalar(responsiveScale)
     pivot.rotation.x = 0.34 + 0.24 * overallClosed + ptrY
-    // Full deterministic 360° (2*PI) turn during #reactor-showcase interlude!
-    pivot.rotation.y = -0.35 + spin360 * Math.PI * 2 + closeProgress * Math.PI * 0.65 + ptrX
+    // Full deterministic 360° (2*PI) turn during #reactor-showcase interlude + slow idle rotation when stopped!
+    pivot.rotation.y =
+      -0.35 + spin360 * Math.PI * 2 + closeProgress * Math.PI * 0.65 + idleSpinRef.current + ptrX
     pivot.rotation.z = 0
   })
 
