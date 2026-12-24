@@ -21,7 +21,7 @@ export function PortfolioSections() {
             <div className="w-full h-[130px] sm:h-[170px] md:h-[200px] text-[#F4F4F5] -ml-1">
               <TechText
                 text={profile.name}
-                fontFamily="Space Grotesk"
+                fontFamily="Chakra Petch"
                 fontWeight={600}
                 fontSize={122}
                 letterSpacing={-0.045}
