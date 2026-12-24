@@ -106,7 +106,7 @@ export function PortfolioSections() {
         id="skills"
         className="mx-auto max-w-[1280px] px-6 md:px-12 py-16 md:py-20"
       >
-        <div className="gsap-reveal rounded-2xl border border-[#D9A441]/18 bg-[#08070A]/15 p-6 sm:p-8">
+        <div className="gsap-reveal rounded-2xl border border-[#D9A441]/18 bg-[#08070A]/45 backdrop-blur-[3px] p-6 sm:p-8">
           <div className="mb-4">
             <p className="font-mono-meta text-xs text-[#FF3B47] mb-2">Skills</p>
             <h2 className="font-display text-3xl sm:text-[2.5rem] font-medium leading-[1.1] text-[#F4F4F5]">
@@ -117,6 +117,13 @@ export function PortfolioSections() {
           <SkillsPanorama3D />
         </div>
       </section>
+
+      {/* Open stage interlude: Arc Reactor centers and performs a full 360° scroll-synced turn */}
+      <section
+        id="reactor-showcase"
+        className="relative h-[95svh] w-full pointer-events-none"
+        aria-hidden="true"
+      />
 
       {/* Projects — RIGHT side so Arc Reactor glides LEFT */}
       <section

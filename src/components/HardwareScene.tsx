@@ -226,17 +226,88 @@ function ArcReactorRig({
     const t = state.clock.getElapsedTime()
     const isNarrow = size.width < 900
 
-    // Starts 100% ASSEMBLED at the top (Hero), disassembles smoothly layer-by-layer as you scroll,
-    // holds open behind the Skills panorama carousel, then reassembles cleanly toward the Footer.
+    // Measure real DOM positions of each section relative to viewport center for exact choreography:
+    //   1. Hero + About        : disassemble bottom->top, stay RIGHT (+1.95)
+    //   2. Skills              : stay exploded, softly faded behind translucent card, RIGHT (+1.95)
+    //   3. #reactor-showcase   : glide DEAD CENTER (0), perform ONE full 360° turn (2*PI)
+    //   4. #projects (RIGHT)   : glide LEFT (-1.95), reassemble cleanly ~80% -> 100% by end
+    //   5. #learning (LEFT)    : glide RIGHT (+1.95), finish 100% locked closed
+    //   6. #contact (Footer)   : sink smoothly behind solid footer
+    const vh = window.innerHeight
+    const clamp01 = (v: number) => THREE.MathUtils.clamp(v, 0, 1)
+
+    const aboutEl = document.getElementById('about')
+    const showcaseEl = document.getElementById('reactor-showcase')
+    const projectsEl = document.getElementById('projects')
+    const learningEl = document.getElementById('learning')
+    const footerEl = document.getElementById('contact')
+
+    // Disassemble progress: 0 at top of Hero -> 1 once About is centered
+    let openProgress = clamp01(p / 0.22)
+    if (aboutEl) {
+      const aRect = aboutEl.getBoundingClientRect()
+      openProgress = clamp01((vh * 0.85 - aRect.top) / (aRect.height * 0.8 + vh * 0.35))
+    }
+
+    // Center 360° turn progress across #reactor-showcase
+    let spin360 = 0
+    let inShowcase = 0
+    if (showcaseEl) {
+      const sRect = showcaseEl.getBoundingClientRect()
+      spin360 = clamp01((vh * 0.65 - sRect.top) / Math.max(1, sRect.height))
+      const vis = Math.min(sRect.bottom, vh) - Math.max(sRect.top, 0)
+      inShowcase = clamp01(vis / (vh * 0.55))
+    }
+
+    // Reassemble progress: starts right after #reactor-showcase, ~80% through #projects, 100% by #learning
+    let closeProgress = 0
+    if (projectsEl && learningEl) {
+      const pRect = projectsEl.getBoundingClientRect()
+      const lRect = learningEl.getBoundingClientRect()
+      const totalDist = Math.max(1, (lRect.bottom - pRect.top) * 0.92)
+      closeProgress = clamp01((vh * 0.68 - pRect.top) / totalDist)
+    }
+
+    // Smooth horizontal target X
+    let targetX = isNarrow ? 0 : 1.95
+    if (!isNarrow) {
+      const center = vh * 0.52
+      if (showcaseEl) {
+        const sRect = showcaseEl.getBoundingClientRect()
+        if (sRect.top < center + vh * 0.1 && sRect.bottom > center - vh * 0.1) {
+          targetX = 0
+        }
+      }
+      if (projectsEl) {
+        const pRect = projectsEl.getBoundingClientRect()
+        if (pRect.top < center + vh * 0.1 && pRect.bottom > center - vh * 0.1) {
+          targetX = -1.95
+        }
+      }
+      if (learningEl) {
+        const lRect = learningEl.getBoundingClientRect()
+        if (lRect.top < center + vh * 0.1) {
+          targetX = 1.95
+        }
+      }
+    }
+
+    smoothXRef.current = THREE.MathUtils.lerp(
+      smoothXRef.current,
+      targetX,
+      reducedMotion ? 1 : 1 - Math.exp(-dt * 5.0),
+    )
+
+    // Apply staggered mechanical transform for every GLB layer
     const total = Math.max(1, morphEntries.length - 1)
     let closedSum = 0
     for (let i = 0; i < morphEntries.length; i++) {
       const entry = morphEntries[i]
-      // Outer/top layers (higher index) lift off first when opening and lock down last when closing
-      const phase = ((total - i) / total) * 0.18
-      const openAmt = easeOutQuart((p - (0.05 + phase * 0.65)) / 0.28)
-      const recloseAmt = easeOutQuart((p - (0.62 + (0.18 - phase) * 0.55)) / 0.26)
-      const localClosed = reducedMotion ? 1 : THREE.MathUtils.clamp(1 - openAmt + recloseAmt, 0, 1)
+      // Outer layers lift off first when opening and lock down last when reassembling
+      const phase = ((total - i) / total) * 0.16
+      const o = easeOutQuart(clamp01((openProgress - phase) / (1 - 0.16)))
+      const c = easeOutQuart(clamp01((closeProgress - (0.16 - phase)) / (1 - 0.16)))
+      const localClosed = reducedMotion ? 1 : clamp01(1 - o + c)
       closedSum += localClosed
 
       entry.object.position.lerpVectors(entry.openPos, entry.closedPos, localClosed)
@@ -248,54 +319,33 @@ function ArcReactorRig({
 
     if (coreLightRef.current) {
       const subtlePulse = reducedMotion ? 1 : 0.95 + Math.sin(t * 2.2) * 0.08
-      coreLightRef.current.intensity = (2.6 + overallClosed * 4.2) * subtlePulse
+      coreLightRef.current.intensity = (2.6 + overallClosed * 4.2 + inShowcase * 1.4) * subtlePulse
     }
-
-    // Dynamically glide the Arc Reactor horizontally into the OPEN column of each section:
-    //   Hero / About / Skills  -> RIGHT (+1.95)
-    //   Projects (card RIGHT)  -> LEFT  (-1.95)
-    //   Learning (card LEFT)   -> RIGHT (+1.95)
-    const projectsEl = document.getElementById('projects')
-    let targetX = isNarrow ? 0 : 1.95
-    if (!isNarrow && projectsEl) {
-      const pRect = projectsEl.getBoundingClientRect()
-      const vh = window.innerHeight
-      const center = vh * 0.5
-      // Smoothly transition to LEFT while #projects occupies the middle of the viewport
-      const inProjects = pRect.top < center + vh * 0.12 && pRect.bottom > center - vh * 0.12
-      targetX = inProjects ? -1.95 : 1.95
-    }
-
-    smoothXRef.current = THREE.MathUtils.lerp(
-      smoothXRef.current,
-      targetX,
-      reducedMotion ? 1 : 1 - Math.exp(-dt * 4.8),
-    )
 
     const ptrX = reducedMotion ? 0 : pointerRef.current.x * 0.06
     const ptrY = reducedMotion ? 0 : pointerRef.current.y * 0.05
 
+    const showcaseBoost = 1 + inShowcase * 0.16
     const responsiveScale =
-      (isNarrow ? 0.60 : 0.94) * normalizedScale * (0.86 + 0.14 * overallClosed)
+      (isNarrow ? 0.60 : 0.94) * normalizedScale * (0.86 + 0.14 * overallClosed) * showcaseBoost
 
     // Smoothly sink the reactor completely behind the solid footer as #contact enters view
-    const footerEl = document.getElementById('contact')
     let footerOffsetY = 0
     let footerHide = false
     if (footerEl) {
       const fRect = footerEl.getBoundingClientRect()
-      const overlap = THREE.MathUtils.clamp((window.innerHeight - fRect.top) / 420, 0, 1)
+      const overlap = clamp01((vh - fRect.top) / 420)
       footerOffsetY = -overlap * 2.4
       footerHide = overlap > 0.78
     }
 
-    // Keep the Arc Reactor continuously visible through the transparent glass Skills section
     pivot.visible = !footerHide
     pivot.position.x = smoothXRef.current
     pivot.position.y = (isNarrow ? 0.15 : 0.06) + footerOffsetY
     pivot.scale.setScalar(responsiveScale)
-    pivot.rotation.x = 0.36 + 0.24 * overallClosed + ptrY
-    pivot.rotation.y = -0.35 + p * Math.PI * 2.2 + ptrX
+    pivot.rotation.x = 0.34 + 0.24 * overallClosed + ptrY
+    // Full deterministic 360° (2*PI) turn during #reactor-showcase interlude!
+    pivot.rotation.y = -0.35 + spin360 * Math.PI * 2 + closeProgress * Math.PI * 0.65 + ptrX
     pivot.rotation.z = 0
   })
 
