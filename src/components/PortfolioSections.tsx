@@ -106,7 +106,7 @@ export function PortfolioSections() {
         id="skills"
         className="mx-auto max-w-[1280px] px-6 md:px-12 py-16 md:py-20"
       >
-        <div className="gsap-reveal glass-panel rounded-2xl p-6 sm:p-8">
+        <div className="gsap-reveal rounded-2xl border border-[#D9A441]/18 bg-[#08070A]/15 p-6 sm:p-8">
           <div className="mb-4">
             <p className="font-mono-meta text-xs text-[#FF3B47] mb-2">Skills</p>
             <h2 className="font-display text-3xl sm:text-[2.5rem] font-medium leading-[1.1] text-[#F4F4F5]">
