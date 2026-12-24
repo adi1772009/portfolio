@@ -271,21 +271,11 @@ function ArcReactorRig({
       footerHide = overlap > 0.78
     }
 
-    // Smoothly hide/scale back when the full-width Skills Panorama Carousel fills the screen
-    const skillsEl = document.getElementById('skills')
-    let skillsFade = 1
-    if (skillsEl) {
-      const sRect = skillsEl.getBoundingClientRect()
-      const vh = window.innerHeight
-      const visiblePx = Math.min(sRect.bottom, vh) - Math.max(sRect.top, 0)
-      const ratio = THREE.MathUtils.clamp(visiblePx / Math.min(sRect.height, vh * 0.85), 0, 1)
-      skillsFade = 1 - Math.pow(ratio, 1.3) * 0.92
-    }
-
-    pivot.visible = skillsFade > 0.14 && !footerHide
+    // Keep the Arc Reactor continuously visible through the transparent glass Skills section
+    pivot.visible = !footerHide
     pivot.position.x = targetX
     pivot.position.y = (isNarrow ? 0.15 : 0.06) + footerOffsetY
-    pivot.scale.setScalar(responsiveScale * (0.7 + 0.3 * skillsFade))
+    pivot.scale.setScalar(responsiveScale)
     pivot.rotation.x = 0.36 + 0.24 * overallClosed + ptrY
     pivot.rotation.y = -0.35 + p * Math.PI * 2.2 + ptrX
     pivot.rotation.z = 0
