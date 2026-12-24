@@ -1,0 +1,19 @@
+# Skill 04 — HTML & CSS (3 Layered Floating UI Planes with Gold & Crimson Trim)
+base_plane = box(1.9, 1.35, 0.10, z0=0.0)
+  | bevel(vertical, 0.10, segs=3)
+  | mat("obsidian_metal", color=(0.16, 0.17, 0.20), metallic=0.88, roughness=0.30)
+
+mid_plane = box(1.56, 1.04, 0.08, z0=0.36)
+  | bevel(vertical, 0.08, segs=3)
+  | move(0.14, 0.10, 0.0)
+  | mat("stark_crimson", color=(0.76, 0.14, 0.17), metallic=0.86, roughness=0.26)
+
+top_plane = box(1.22, 0.78, 0.08, z0=0.68)
+  | bevel(vertical, 0.07, segs=3)
+  | move(-0.18, -0.10, 0.0)
+  | mat("brushed_titanium", color=(0.72, 0.75, 0.80), metallic=0.93, roughness=0.22)
+
+header_bar = box(0.96, 0.14, 0.05, z0=0.76)
+  | bevel(top_rim, 0.015, segs=2)
+  | move(-0.18, 0.14, 0.0)
+  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.95, roughness=0.20)

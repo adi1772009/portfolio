@@ -1,0 +1,25 @@
+# Skill 05 — Figma (5 Interlocking Machined Geometric Emblem Blocks — Standing Upright)
+_cap_l = cyl(0.36, 0.26, segs=32, z0=0.0) | add(box(0.36, 0.72, 0.26, z0=0.0) | move(0.18, 0.0, 0.0))
+_cap_r = cyl(0.36, 0.26, segs=32, z0=0.0) | add(box(0.36, 0.72, 0.26, z0=0.0) | move(-0.18, 0.0, 0.0))
+
+top_left = _cap_l | move(-0.36, 0.72, 0.0)
+  | rot(90, 0, 0) | move(0.0, 0.0, 1.08)
+  | mat("stark_crimson", color=(0.80, 0.14, 0.18), metallic=0.88, roughness=0.25)
+
+top_right = _cap_r | move(0.36, 0.72, 0.0)
+  | rot(90, 0, 0) | move(0.0, 0.0, 1.08)
+  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.95, roughness=0.20)
+
+mid_left = _cap_l | move(-0.36, 0.0, 0.0)
+  | rot(90, 0, 0) | move(0.0, 0.0, 1.08)
+  | mat("obsidian_metal", color=(0.18, 0.19, 0.22), metallic=0.90, roughness=0.28)
+
+mid_right = cyl(0.36, 0.28, segs=36, z0=0.0) | move(0.36, 0.0, 0.0)
+  | rot(90, 0, 0) | move(0.0, 0.0, 1.08)
+  | mat("brushed_titanium", color=(0.74, 0.77, 0.82), metallic=0.93, roughness=0.22)
+
+bottom_drop = cyl(0.36, 0.26, segs=32, z0=0.0)
+  | add(box(0.36, 0.36, 0.26, z0=0.0) | move(0.18, 0.18, 0.0))
+  | move(-0.36, -0.72, 0.0)
+  | rot(90, 0, 0) | move(0.0, 0.0, 1.08)
+  | mat("stark_crimson", color=(0.76, 0.14, 0.17), metallic=0.88, roughness=0.26)

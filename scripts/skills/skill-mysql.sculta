@@ -1,0 +1,20 @@
+# Skill 03 — MySQL (3 Stacked Machined Database Platters with Crimson Glow Rings)
+platters = union([
+  cyl(1.18, 0.24, segs=48, z0=0.00) | bevel(top_rim, 0.03, segs=2),
+  cyl(1.18, 0.24, segs=48, z0=0.44) | bevel(top_rim, 0.03, segs=2),
+  cyl(1.18, 0.24, segs=48, z0=0.88) | bevel(top_rim, 0.03, segs=2)
+])
+  | mat("obsidian_metal", color=(0.15, 0.16, 0.18), metallic=0.90, roughness=0.30)
+
+crimson_layers = union([
+  cyl(0.96, 0.10, segs=48, z0=0.28),
+  cyl(0.96, 0.10, segs=48, z0=0.72)
+])
+  | mat("stark_crimson", color=(0.86, 0.15, 0.19), metallic=0.85, roughness=0.22)
+
+gold_rims = union([
+  cyl(1.22, 0.06, segs=48, z0=0.18) | cut(cyl(1.12, 0.2, segs=48, z0=0.10)),
+  cyl(1.22, 0.06, segs=48, z0=0.62) | cut(cyl(1.12, 0.2, segs=48, z0=0.54)),
+  cyl(1.22, 0.06, segs=48, z0=1.06) | cut(cyl(1.12, 0.2, segs=48, z0=0.98))
+])
+  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.95, roughness=0.20)

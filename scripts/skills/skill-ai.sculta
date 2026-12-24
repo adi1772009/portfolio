@@ -1,0 +1,14 @@
+# Skill 06 — AI Tools & Prompting (Faceted Neural Core inside Dual Gimbal Rings)
+core = icosphere(0.58, subdiv=1)
+  | move(0.0, 0.0, 0.65)
+  | mat("stark_crimson", color=(0.84, 0.14, 0.18), metallic=0.92, roughness=0.20)
+
+gimbal_gold = torus(1.06, 0.09, segs=48, rings=18)
+  | rot(62, 18, 0)
+  | move(0.0, 0.0, 0.65)
+  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.95, roughness=0.20)
+
+gimbal_steel = torus(0.88, 0.075, segs=48, rings=18)
+  | rot(-48, 36, 0)
+  | move(0.0, 0.0, 0.65)
+  | mat("brushed_titanium", color=(0.74, 0.77, 0.82), metallic=0.93, roughness=0.22)

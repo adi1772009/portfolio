@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#2c0b10"/>
+      <stop offset="48%" stop-color="#0f090c"/>
+      <stop offset="100%" stop-color="#08070a"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8c93"/>
+      <stop offset="35%" stop-color="#ff1e2b"/>
+      <stop offset="75%" stop-color="#6b0d13" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#08070a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dca0"/>
+      <stop offset="50%" stop-color="#c48d2d"/>
+      <stop offset="100%" stop-color="#5e3e0f"/>
+    </linearGradient>
+    <linearGradient id="facetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e525c"/>
+      <stop offset="55%" stop-color="#1d1f26"/>
+      <stop offset="100%" stop-color="#0c0d11"/>
+    </linearGradient>
+    <filter id="aiGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#bg2)"/>
+  <circle cx="450" cy="590" r="320" fill="url(#coreGlow)"/>
+
+  <!-- Titanium & gold gimbal rings -->
+  <g transform="translate(450, 590)" fill="none">
+    <circle r="290" stroke="url(#ringGold)" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="18 14"/>
+    <ellipse rx="260" ry="110" transform="rotate(-24)" stroke="url(#ringGold)" stroke-width="10" stroke-opacity="0.88"/>
+    <ellipse rx="260" ry="110" transform="rotate(34)" stroke="#88909e" stroke-width="6" stroke-opacity="0.72"/>
+    <ellipse rx="220" ry="86" transform="rotate(78)" stroke="#ff2b38" stroke-width="3" stroke-opacity="0.85"/>
+  </g>
+
+  <!-- Faceted obsidian icosahedron neural core -->
+  <g transform="translate(450, 590)" stroke="#d9a441" stroke-opacity="0.45" stroke-width="2">
+    <polygon points="0,-168 146,-84 146,84 0,168 -146,84 -146,-84" fill="url(#facetDark)"/>
+    <polygon points="0,-168 146,-84 0,0" fill="#2c2f38"/>
+    <polygon points="146,-84 146,84 0,0" fill="#181a21"/>
+    <polygon points="146,84 0,168 0,0" fill="#231216"/>
+    <polygon points="0,168 -146,84 0,0" fill="#12141a"/>
+    <polygon points="-146,84 -146,-84 0,0" fill="#2f333d"/>
+    <polygon points="-146,-84 0,-168 0,0" fill="#3a2125"/>
+    <!-- Glowing Stark neural core -->
+    <circle r="48" fill="#ff1e2b" filter="url(#aiGlow)" stroke="none"/>
+    <circle r="22" fill="#ffd2d5" stroke="none"/>
+  </g>
+
+  <!-- Orbital nodes -->
+  <g fill="#f3d289">
+    <circle cx="212" cy="495" r="7"/>
+    <circle cx="688" cy="685" r="7"/>
+    <circle cx="315" cy="804" r="5" fill="#ff3b47"/>
+    <circle cx="585" cy="376" r="5" fill="#ff3b47"/>
+  </g>
+</svg>

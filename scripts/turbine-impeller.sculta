@@ -1,0 +1,37 @@
+# 02 — Radial Turbine Impeller (Sculta-Pipe)
+# 4 addressable sub-assemblies for GSAP scroll-synced explode/assemble.
+
+# Anodized mounting flange
+flange = cyl(1.66, 0.14, segs=48, z0=0.0)
+  | bevel(top_rim, 0.024, segs=2)
+  | cut(cyl(0.28, 0.4, segs=28, z0=-0.1))
+  | cut(cyl(0.09, 0.4, segs=16, z0=-0.1), at=[(1.38 * cos(k * 2 * pi / 6), 1.38 * sin(k * 2 * pi / 6), 0.0) for k in range(6)])
+  | mat("anodized_graphite", color=(0.13, 0.14, 0.16), metallic=0.88, roughness=0.34)
+
+# Sculpted brushed steel impeller rotor + 9 radial blades
+_hub = cyl(0.56, 0.46, segs=36, z0=0.14)
+  | add(cone(0.54, 0.28, 0.26, segs=36, z0=0.58))
+  | bevel(bottom_rim, 0.02, segs=2)
+
+_blade = box(1.06, 0.085, 0.38, z0=0.16)
+  | bevel(top_rim, 0.014, segs=2)
+  | move(0.76, 0.0, 0.0)
+  | rot(18, 0, 0)
+
+_blades = [_blade | rot(0, 0, k * 40) for k in range(9)]
+
+rotor = _hub
+  | add(_blades)
+  | mat("brushed_titanium", color=(0.70, 0.73, 0.78), metallic=0.93, roughness=0.22)
+
+# Outer intake shroud ring
+shroud = cyl(1.52, 0.16, segs=48, z0=0.46)
+  | cut(cyl(1.18, 0.36, segs=48, z0=0.36))
+  | bevel(top_rim, 0.022, segs=2)
+  | mat("silver_alloy", color=(0.56, 0.59, 0.65), metallic=0.90, roughness=0.28)
+
+# Copper center locknut cap
+cap_nut = cyl(0.26, 0.16, segs=6, z0=0.80)
+  | bevel(top_rim, 0.02, segs=2)
+  | cut(cyl(0.11, 0.10, segs=18, z0=0.90))
+  | mat("thermal_copper", color=(0.82, 0.48, 0.28), metallic=0.95, roughness=0.19)

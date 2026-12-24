@@ -1,0 +1,31 @@
+# 03 — Silicon Wafer & Die Array (Sculta-Pipe)
+# 4 addressable sub-assemblies for GSAP scroll-synced explode/assemble.
+
+# Circular silicon wafer platter
+wafer = cyl(1.62, 0.08, segs=64, z0=0.0)
+  | bevel(top_rim, 0.015, segs=2)
+  | mat("silicon_mirror", color=(0.18, 0.21, 0.27), metallic=0.97, roughness=0.11)
+
+# Copper power redistribution ring
+copper_ring = cyl(1.44, 0.06, segs=48, z0=0.08)
+  | cut(cyl(1.16, 0.22, segs=48, z0=0.02))
+  | mat("thermal_copper", color=(0.82, 0.47, 0.27), metallic=0.95, roughness=0.20)
+
+# 4 beveled compute die chiplets arranged symmetrically
+_chip = box(0.70, 0.70, 0.11, z0=0.10)
+  | bevel(vertical, 0.04, segs=2)
+  | bevel(top_rim, 0.016, segs=2)
+
+dies = union([
+  _chip | move(-0.46, -0.46, 0.0),
+  _chip | move( 0.46, -0.46, 0.0),
+  _chip | move(-0.46,  0.46, 0.0),
+  _chip | move( 0.46,  0.46, 0.0)
+])
+  | mat("brushed_titanium", color=(0.68, 0.72, 0.77), metallic=0.92, roughness=0.24)
+
+# Outer machined clamping bezel
+bezel = cyl(1.74, 0.20, segs=6, z0=0.14)
+  | bevel(vertical, 0.08, segs=2)
+  | cut(cyl(1.42, 0.36, segs=48, z0=0.06))
+  | mat("anodized_graphite", color=(0.15, 0.16, 0.18), metallic=0.86, roughness=0.33)

@@ -1,0 +1,76 @@
+@import "tailwindcss" source("../src");
+
+:root {
+  --bg: #08070a;
+  --surface-glass: rgba(14, 10, 12, 0.26);
+  --surface-glass-strong: rgba(16, 11, 13, 0.42);
+  --line: rgba(217, 164, 65, 0.18);
+  --line-hover: rgba(255, 58, 69, 0.45);
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d0d0;
+  --text-muted: #988f91;
+  --stark-red: #b8292f;
+  --stark-gold: #d9a441;
+  --arc-red: #ff2432;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(217, 164, 65, 0.3);
+    color: #f4f4f5;
+  }
+}
+
+.font-mono-meta {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sleek translucent glassmorphism without heavy blur hiding the 3D scene */
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+}
+
+.glass-panel-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce-none {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: #08070a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 164, 65, 0.32);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5ce1ff;
+}

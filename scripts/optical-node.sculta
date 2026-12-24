@@ -1,0 +1,32 @@
+# 04 — Hexagonal Optical Edge Node (Sculta-Pipe)
+# 4 addressable sub-assemblies for GSAP scroll-synced explode/assemble.
+
+# Hexagonal CNC base housing
+housing = cyl(1.62, 0.32, segs=6, z0=0.0)
+  | bevel(vertical, 0.08, segs=3)
+  | bevel(top_rim, 0.025, segs=2)
+  | cut(cyl(1.24, 0.22, segs=36, z0=0.14))
+  | mat("anodized_graphite", color=(0.14, 0.15, 0.17), metallic=0.88, roughness=0.32)
+
+# Internal radial copper thermal core
+_fin = box(0.08, 1.85, 0.20, z0=0.15)
+_fins = [_fin | rot(0, 0, k * 45) for k in range(4)]
+heat_core = cyl(0.56, 0.22, segs=32, z0=0.15)
+  | add(_fins)
+  | cut(cyl(0.32, 0.4, segs=32, z0=0.05))
+  | mat("thermal_copper", color=(0.82, 0.47, 0.27), metallic=0.95, roughness=0.21)
+
+# Brushed aluminum optic lens collar
+collar = cyl(1.06, 0.24, segs=40, z0=0.36)
+  | cut(cyl(0.76, 0.42, segs=40, z0=0.26))
+  | bevel(top_rim, 0.025, segs=2)
+  | mat("brushed_aluminum", color=(0.74, 0.77, 0.82), metallic=0.93, roughness=0.21)
+
+# Central dark glass optic dome + 6 corner hex fasteners
+_bolt = cyl(0.09, 0.12, segs=6, z0=0.32)
+  | bevel(top_rim, 0.015, segs=2)
+_dome = cyl(0.72, 0.10, segs=40, z0=0.40)
+  | bevel(top_rim, 0.055, segs=4)
+optics = _dome
+  | add([_bolt | move(1.36 * cos(k * 2 * pi / 6), 1.36 * sin(k * 2 * pi / 6), 0.0) for k in range(6)])
+  | mat("silicon_mirror", color=(0.24, 0.29, 0.36), metallic=0.96, roughness=0.12)

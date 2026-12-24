@@ -1,0 +1,21 @@
+# Skill 01 — C Language (Machined Titanium C-Bracket with Crimson Inner Ring & Gold Bolts)
+_outer = cyl(1.25, 0.34, segs=48, z0=0.0)
+  | cut(cyl(0.68, 0.6, segs=48, z0=-0.1))
+  | cut(box(1.15, 0.72, 0.6, z0=-0.1) | move(0.95, 0.0, 0.0))
+  | bevel(top_rim, 0.04, segs=2)
+
+bracket = _outer
+  | mat("brushed_titanium", color=(0.68, 0.71, 0.76), metallic=0.93, roughness=0.24)
+
+inner_rim = cyl(0.76, 0.22, segs=48, z0=0.06)
+  | cut(cyl(0.66, 0.5, segs=48, z0=-0.1))
+  | cut(box(1.15, 0.78, 0.6, z0=-0.1) | move(0.95, 0.0, 0.0))
+  | mat("stark_crimson", color=(0.76, 0.14, 0.17), metallic=0.88, roughness=0.26)
+
+bolts = union([
+  cyl(0.09, 0.09, segs=6, z0=0.33) | move( 0.52,  0.80, 0.0),
+  cyl(0.09, 0.09, segs=6, z0=0.33) | move( 0.52, -0.80, 0.0),
+  cyl(0.09, 0.09, segs=6, z0=0.33) | move(-0.96,  0.22, 0.0),
+  cyl(0.09, 0.09, segs=6, z0=0.33) | move(-0.96, -0.22, 0.0)
+])
+  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.95, roughness=0.20)
