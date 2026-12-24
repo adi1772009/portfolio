@@ -118,12 +118,14 @@ export function PortfolioSections() {
         </div>
       </section>
 
-      {/* Projects — Single unified card */}
+      {/* Projects — RIGHT side so Arc Reactor glides LEFT */}
       <section
         id="projects"
         className="mx-auto max-w-[1280px] px-6 md:px-12 py-24 md:py-32"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="hidden lg:block lg:col-span-6" aria-hidden="true" />
+
           <div className="lg:col-span-6 gsap-reveal glass-panel rounded-2xl p-8 sm:p-10">
             <p className="font-mono-meta text-xs text-[#D9A441] mb-3">Projects</p>
             <h2 className="font-display text-3xl sm:text-[2.5rem] font-medium leading-[1.1] text-[#F4F4F5]">
@@ -163,8 +165,6 @@ export function PortfolioSections() {
               ))}
             </div>
           </div>
-
-          <div className="hidden lg:block lg:col-span-6" aria-hidden="true" />
         </div>
       </section>
 

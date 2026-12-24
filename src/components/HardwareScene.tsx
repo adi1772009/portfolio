@@ -54,6 +54,7 @@ function ArcReactorRig({
   const coreLightRef = useRef<THREE.PointLight>(null)
   const pointerRef = useRef({ x: 0, y: 0 })
   const smoothScrollRef = useRef(0)
+  const smoothXRef = useRef(1.95)
   const { size } = useThree()
 
   const { assembledRoot, morphEntries, normalizedScale } = useMemo(() => {
@@ -250,9 +251,26 @@ function ArcReactorRig({
       coreLightRef.current.intensity = (2.6 + overallClosed * 4.2) * subtlePulse
     }
 
-    // Keep the Arc Reactor strictly in the OPEN RIGHT stage (+1.95) so even when
-    // wide-open and tilted it never grazes the left-column glass cards.
-    const targetX = isNarrow ? 0 : 1.95
+    // Dynamically glide the Arc Reactor horizontally into the OPEN column of each section:
+    //   Hero / About / Skills  -> RIGHT (+1.95)
+    //   Projects (card RIGHT)  -> LEFT  (-1.95)
+    //   Learning (card LEFT)   -> RIGHT (+1.95)
+    const projectsEl = document.getElementById('projects')
+    let targetX = isNarrow ? 0 : 1.95
+    if (!isNarrow && projectsEl) {
+      const pRect = projectsEl.getBoundingClientRect()
+      const vh = window.innerHeight
+      const center = vh * 0.5
+      // Smoothly transition to LEFT while #projects occupies the middle of the viewport
+      const inProjects = pRect.top < center + vh * 0.12 && pRect.bottom > center - vh * 0.12
+      targetX = inProjects ? -1.95 : 1.95
+    }
+
+    smoothXRef.current = THREE.MathUtils.lerp(
+      smoothXRef.current,
+      targetX,
+      reducedMotion ? 1 : 1 - Math.exp(-dt * 4.8),
+    )
 
     const ptrX = reducedMotion ? 0 : pointerRef.current.x * 0.06
     const ptrY = reducedMotion ? 0 : pointerRef.current.y * 0.05
@@ -273,7 +291,7 @@ function ArcReactorRig({
 
     // Keep the Arc Reactor continuously visible through the transparent glass Skills section
     pivot.visible = !footerHide
-    pivot.position.x = targetX
+    pivot.position.x = smoothXRef.current
     pivot.position.y = (isNarrow ? 0.15 : 0.06) + footerOffsetY
     pivot.scale.setScalar(responsiveScale)
     pivot.rotation.x = 0.36 + 0.24 * overallClosed + ptrY
