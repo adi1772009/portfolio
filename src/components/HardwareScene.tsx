@@ -239,6 +239,7 @@ function ArcReactorRig({
     const clamp01 = (v: number) => THREE.MathUtils.clamp(v, 0, 1)
 
     const aboutEl = document.getElementById('about')
+    const skillsEl = document.getElementById('skills')
     const showcaseEl = document.getElementById('reactor-showcase')
     const projectsEl = document.getElementById('projects')
     const learningEl = document.getElementById('learning')
@@ -274,6 +275,12 @@ function ArcReactorRig({
     let targetX = isNarrow ? 0 : 1.95
     if (!isNarrow) {
       const center = vh * 0.52
+      if (skillsEl) {
+        const skRect = skillsEl.getBoundingClientRect()
+        if (skRect.top < center + vh * 0.1 && skRect.bottom > center - vh * 0.1) {
+          targetX = 0
+        }
+      }
       if (showcaseEl) {
         const sRect = showcaseEl.getBoundingClientRect()
         if (sRect.top < center + vh * 0.1 && sRect.bottom > center - vh * 0.1) {
