@@ -286,13 +286,15 @@ function ArcReactorRig({
       inShowcase = clamp01(vis / (vh * 0.55))
     }
 
-    // Reassemble progress: starts right after #reactor-showcase, ~80% through #projects, 100% by #learning
+    // Reassemble progress: hold 100% open & vertical beside #projects for a clear beat,
+    // then begin closing smoothly once #projects passes the top of the viewport, finishing 100% by #learning end
     let closeProgress = 0
     if (projectsEl && learningEl) {
       const pRect = projectsEl.getBoundingClientRect()
       const lRect = learningEl.getBoundingClientRect()
-      const totalDist = Math.max(1, (lRect.bottom - pRect.top) * 0.92)
-      closeProgress = clamp01((vh * 0.68 - pRect.top) / totalDist)
+      const startTop = vh * 0.08
+      const totalDist = Math.max(1, lRect.bottom - pRect.top - vh * 0.45)
+      closeProgress = clamp01((startTop - pRect.top) / totalDist)
     }
 
     // Smooth horizontal target X
