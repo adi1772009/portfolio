@@ -1,19 +1,36 @@
-# Skill 04 — HTML & CSS (3 Layered Floating UI Planes with Gold & Crimson Trim)
-base_plane = box(1.9, 1.35, 0.10, z0=0.0)
-  | bevel(vertical, 0.10, segs=3)
-  | mat("obsidian_metal", color=(0.16, 0.17, 0.20), metallic=0.88, roughness=0.30)
+# Skill 04 — HTML & CSS (Multi-Layered Precision Architectural UI Stack)
+# Stepped beveled aluminum frame, crimson layout grid plane, floating titanium viewport & gold micro-controls
 
-mid_plane = box(1.56, 1.04, 0.08, z0=0.36)
-  | bevel(vertical, 0.08, segs=3)
-  | move(0.14, 0.10, 0.0)
-  | mat("stark_crimson", color=(0.76, 0.14, 0.17), metallic=0.86, roughness=0.26)
+base_chassis = box(2.05, 1.46, 0.12, z0=0.0)
+  | bevel(vertical, 0.12, segs=4)
+  | bevel(top_rim, 0.022, segs=2)
+  | cut(box(1.82, 1.22, 0.05, z0=0.09) | bevel(vertical, 0.07, segs=3))
+  | mat("obsidian_metal", color=(0.15, 0.16, 0.19), metallic=0.92, roughness=0.26)
 
-top_plane = box(1.22, 0.78, 0.08, z0=0.68)
-  | bevel(vertical, 0.07, segs=3)
-  | move(-0.18, -0.10, 0.0)
-  | mat("brushed_titanium", color=(0.72, 0.75, 0.80), metallic=0.93, roughness=0.22)
-
-header_bar = box(0.96, 0.14, 0.05, z0=0.76)
+mid_grid = box(1.66, 1.12, 0.075, z0=0.38)
+  | bevel(vertical, 0.09, segs=3)
   | bevel(top_rim, 0.015, segs=2)
-  | move(-0.18, 0.14, 0.0)
-  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.95, roughness=0.20)
+  | cut(box(0.56, 0.72, 0.12, z0=0.34) | move(-0.42, -0.06, 0.0))
+  | cut(box(0.76, 0.32, 0.12, z0=0.34) | move( 0.32,  0.14, 0.0))
+  | cut(box(0.76, 0.32, 0.12, z0=0.34) | move( 0.32, -0.26, 0.0))
+  | move(0.12, 0.08, 0.0)
+  | mat("stark_crimson", color=(0.82, 0.13, 0.17), metallic=0.88, roughness=0.22)
+
+top_panel = box(1.36, 0.88, 0.08, z0=0.72)
+  | bevel(vertical, 0.08, segs=3)
+  | bevel(top_rim, 0.016, segs=2)
+  | move(-0.18, -0.08, 0.0)
+  | mat("brushed_titanium", color=(0.74, 0.77, 0.82), metallic=0.95, roughness=0.18)
+
+# Gold precision browser bar, window dots & corner standoffs
+_standoffs = [
+  cyl(0.045, 0.72, segs=16, z0=0.10) | move(x, y, 0.0)
+  for x in [-0.72, 0.72]
+  for y in [-0.46, 0.46]
+]
+gold_accents = union([
+  box(1.12, 0.13, 0.045, z0=0.80) | bevel(top_rim, 0.014, segs=2) | move(-0.18, 0.19, 0.0),
+  box(0.42, 0.09, 0.04, z0=0.80) | move(-0.52, -0.06, 0.0),
+  box(0.58, 0.09, 0.04, z0=0.80) | move(-0.44, -0.22, 0.0)
+] + _standoffs)
+  | mat("brushed_gold", color=(0.90, 0.69, 0.28), metallic=0.96, roughness=0.16)

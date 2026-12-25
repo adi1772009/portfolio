@@ -1,14 +1,36 @@
-# Skill 06 — AI Tools & Prompting (Faceted Neural Core inside Dual Gimbal Rings)
-core = icosphere(0.58, subdiv=1)
-  | move(0.0, 0.0, 0.65)
-  | mat("stark_crimson", color=(0.84, 0.14, 0.18), metallic=0.92, roughness=0.20)
+# Skill 06 — AI Tools & Prompting (Precision Multi-Axis Gimbal Gyro & Neural Core)
+core = icosphere(0.56, subdiv=2)
+  | move(0.0, 0.0, 0.90)
+  | mat("stark_crimson", color=(0.92, 0.12, 0.17), metallic=0.92, roughness=0.16)
 
-gimbal_gold = torus(1.06, 0.09, segs=48, rings=18)
-  | rot(62, 18, 0)
-  | move(0.0, 0.0, 0.65)
-  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.95, roughness=0.20)
+# Outer machined gold gimbal ring with 4 cardinal bearing bosses
+_outer_ring = torus(1.22, 0.085, segs=64, rings=24)
+  | add(cyl(0.13, 0.20, segs=24, z0=-0.10) | move( 1.22, 0.0, 0.0))
+  | add(cyl(0.13, 0.20, segs=24, z0=-0.10) | move(-1.22, 0.0, 0.0))
+  | add(cyl(0.13, 0.20, segs=24, z0=-0.10) | move(0.0,  1.22, 0.0))
+  | add(cyl(0.13, 0.20, segs=24, z0=-0.10) | move(0.0, -1.22, 0.0))
 
-gimbal_steel = torus(0.88, 0.075, segs=48, rings=18)
+gimbal_gold = _outer_ring
+  | rot(64, 18, 0)
+  | move(0.0, 0.0, 0.90)
+  | smooth(55)
+  | mat("brushed_gold", color=(0.90, 0.69, 0.28), metallic=0.96, roughness=0.16)
+
+# Mid titanium gimbal ring
+gimbal_steel = torus(0.98, 0.072, segs=64, rings=24)
   | rot(-48, 36, 0)
-  | move(0.0, 0.0, 0.65)
-  | mat("brushed_titanium", color=(0.74, 0.77, 0.82), metallic=0.93, roughness=0.22)
+  | move(0.0, 0.0, 0.90)
+  | smooth(55)
+  | mat("brushed_titanium", color=(0.76, 0.79, 0.84), metallic=0.95, roughness=0.18)
+
+# Inner obsidian stabilizer ring with 6 precision orbital nodes
+_nodes = [
+  sphere(0.07, segs=18, rings=12) | move(0.78 * cos(k * pi / 3), 0.78 * sin(k * pi / 3), 0.0)
+  for k in range(6)
+]
+gimbal_inner = torus(0.78, 0.048, segs=56, rings=20)
+  | add(_nodes)
+  | rot(18, -58, 0)
+  | move(0.0, 0.0, 0.90)
+  | smooth(55)
+  | mat("obsidian_metal", color=(0.15, 0.16, 0.19), metallic=0.92, roughness=0.25)

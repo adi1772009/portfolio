@@ -1,62 +1,75 @@
-# Skill 02 — Python (Realistic Muscular Coiled Cobra in Brushed Gold, Titanium & Crimson)
-def ring_pts(cx, cy, rx, ry, segs=18) = [
+# Skill 02 — Python (High-Detail Robotic King Cobra — Gold, Titanium & Crimson)
+def ring_pts(cx, cy, rx, ry, segs=24) = [
   (cx + rx * cos(2 * pi * i / segs), cy + ry * sin(2 * pi * i / segs))
   for i in range(segs)
 ]
 
-# Muscular, perfectly ROUND tapered body via overlapping spheres along a tightening spiral
-_n = 42
+# Tightly packed overlapping muscular segments for a seamless, armored biomechanical coil
+_n = 56
 _coil_beads = [
-  sphere(0.055 + 0.095 * sin(pi * (0.12 + 0.78 * (i / _n))), segs=18, rings=12)
+  sphere(0.052 + 0.102 * sin(pi * (0.10 + 0.82 * (i / _n))), segs=20, rings=14)
+  | scale(1.0, 1.0, 0.92)
   | move(
-      (0.82 - (i / _n) * 0.76) * cos(i * 0.25),
-      (0.82 - (i / _n) * 0.76) * sin(i * 0.25),
-      0.08 + (i / _n) * 1.12
+      (0.84 - (i / _n) * 0.78) * cos(i * 0.19),
+      (0.84 - (i / _n) * 0.78) * sin(i * 0.19),
+      0.08 + (i / _n) * 1.14
     )
   for i in range(_n)
 ]
 
 snake_coil = union(_coil_beads)
-  | smooth(65)
-  | mat("brushed_gold", color=(0.82, 0.61, 0.24), metallic=0.92, roughness=0.23)
+  | smooth(70)
+  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.94, roughness=0.21)
 
-# Flared poised cobra hood rising smoothly out of the top coil
+# Armored ventral spine plates rising cleanly along the flared cobra hood
 _neck_sections = [
-  (1.10, ring_pts(0.05,  0.03, 0.12, 0.115, 20)),
-  (1.26, ring_pts(0.02, -0.02, 0.15, 0.105, 20)),
-  (1.44, ring_pts(0.00, -0.05, 0.26, 0.090, 20)),
-  (1.62, ring_pts(0.00, -0.03, 0.32, 0.080, 20)),
-  (1.76, ring_pts(0.00,  0.00, 0.24, 0.088, 20)),
-  (1.89, ring_pts(0.00,  0.02, 0.13, 0.105, 20))
+  (1.08, ring_pts(0.05,  0.03, 0.125, 0.118, 24)),
+  (1.24, ring_pts(0.03, -0.01, 0.158, 0.108, 24)),
+  (1.42, ring_pts(0.00, -0.04, 0.285, 0.094, 24)),
+  (1.60, ring_pts(0.00, -0.03, 0.345, 0.084, 24)),
+  (1.76, ring_pts(0.00,  0.00, 0.255, 0.090, 24)),
+  (1.90, ring_pts(0.00,  0.02, 0.135, 0.105, 24))
 ]
 
 snake_hood = loft(_neck_sections, t=0)
-  | smooth(65)
-  | mat("brushed_gold", color=(0.82, 0.61, 0.24), metallic=0.92, roughness=0.23)
+  | smooth(70)
+  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.94, roughness=0.21)
 
-# Sculpted titanium cobra head with jaw + brow ridges
-_skull = sphere(0.185, segs=24, rings=16)
-  | scale(0.96, 1.50, 0.66)
-  | move(0.00, -0.14, 1.96)
-_jaw = sphere(0.14, segs=20, rings=14)
-  | scale(1.06, 1.15, 0.44)
-  | move(0.00, -0.06, 1.88)
-_brow_l = sphere(0.055, segs=14, rings=10) | scale(0.75, 1.6, 0.55) | move( 0.11, -0.16, 2.03)
-_brow_r = sphere(0.055, segs=14, rings=10) | scale(0.75, 1.6, 0.55) | move(-0.11, -0.16, 2.03)
+# Subtle crimson inner hood ribs / armor seam accents
+hood_trim = union([
+  box(0.32, 0.04, 0.045) | move(0.0, -0.09, 1.38),
+  box(0.42, 0.04, 0.045) | move(0.0, -0.09, 1.52),
+  box(0.38, 0.04, 0.045) | move(0.0, -0.08, 1.66)
+])
+  | mat("stark_crimson", color=(0.88, 0.13, 0.17), metallic=0.88, roughness=0.22)
+
+# Sculpted titanium cobra skull with jaw, cheek plates, nostrils & heavy brow ridges
+_skull = sphere(0.19, segs=28, rings=18)
+  | scale(0.98, 1.52, 0.66)
+  | move(0.00, -0.14, 1.97)
+_jaw = sphere(0.145, segs=24, rings=16)
+  | scale(1.08, 1.18, 0.44)
+  | move(0.00, -0.07, 1.885)
+_snout = sphere(0.10, segs=20, rings=14)
+  | scale(0.92, 1.35, 0.56)
+  | move(0.00, -0.32, 1.955)
+_brow_l = sphere(0.058, segs=16, rings=12) | scale(0.76, 1.7, 0.56) | move( 0.115, -0.17, 2.04)
+_brow_r = sphere(0.058, segs=16, rings=12) | scale(0.76, 1.7, 0.56) | move(-0.115, -0.17, 2.04)
 
 snake_head = _skull
   | add(_jaw)
+  | add(_snout)
   | add(_brow_l)
   | add(_brow_r)
-  | smooth(65)
-  | mat("brushed_titanium", color=(0.70, 0.74, 0.80), metallic=0.93, roughness=0.20)
+  | smooth(70)
+  | mat("brushed_titanium", color=(0.74, 0.77, 0.82), metallic=0.95, roughness=0.18)
 
-# Recessed crimson eyes + delicate forked tongue
+# Intense recessed crimson eyes + sleek forked tongue
 details = union([
-  sphere(0.036, segs=16, rings=12) | move( 0.125, -0.20, 1.995),
-  sphere(0.036, segs=16, rings=12) | move(-0.125, -0.20, 1.995),
-  box(0.018, 0.20, 0.014) | move(0.00, -0.44, 1.92),
-  box(0.014, 0.10, 0.014) | rot(0, 0, -26) | move( 0.028, -0.56, 1.91),
-  box(0.014, 0.10, 0.014) | rot(0, 0,  26) | move(-0.028, -0.56, 1.91)
+  sphere(0.036, segs=18, rings=12) | move( 0.13, -0.21, 2.00),
+  sphere(0.036, segs=18, rings=12) | move(-0.13, -0.21, 2.00),
+  box(0.018, 0.22, 0.014) | move(0.00, -0.47, 1.93),
+  box(0.014, 0.11, 0.014) | rot(0, 0, -28) | move( 0.032, -0.60, 1.92),
+  box(0.014, 0.11, 0.014) | rot(0, 0,  28) | move(-0.032, -0.60, 1.92)
 ])
-  | mat("stark_crimson", color=(0.94, 0.12, 0.17), metallic=0.82, roughness=0.18)
+  | mat("stark_crimson", color=(0.95, 0.11, 0.16), metallic=0.84, roughness=0.16)

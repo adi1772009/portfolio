@@ -1,20 +1,39 @@
-# Skill 03 — MySQL (3 Stacked Machined Database Platters with Crimson Glow Rings)
+# Skill 03 — MySQL (Precision Machined Storage Array Tower)
+# 3 chamfered obsidian platters with central cooling channels, crimson data bus core, gold retainer rings & 6 tie-rods
+
+_platter = cyl(1.22, 0.24, segs=64, z0=0.0)
+  | bevel(top_rim, 0.038, segs=3)
+  | bevel(bottom_rim, 0.028, segs=2)
+  | cut(cyl(0.42, 0.4, segs=40, z0=-0.1))
+
 platters = union([
-  cyl(1.18, 0.24, segs=48, z0=0.00) | bevel(top_rim, 0.03, segs=2),
-  cyl(1.18, 0.24, segs=48, z0=0.44) | bevel(top_rim, 0.03, segs=2),
-  cyl(1.18, 0.24, segs=48, z0=0.88) | bevel(top_rim, 0.03, segs=2)
+  _platter | move(0, 0, 0.00),
+  _platter | move(0, 0, 0.44),
+  _platter | move(0, 0, 0.88)
 ])
-  | mat("obsidian_metal", color=(0.15, 0.16, 0.18), metallic=0.90, roughness=0.30)
+  | smooth(45)
+  | mat("obsidian_metal", color=(0.14, 0.15, 0.18), metallic=0.92, roughness=0.26)
 
-crimson_layers = union([
-  cyl(0.96, 0.10, segs=48, z0=0.28),
-  cyl(0.96, 0.10, segs=48, z0=0.72)
+# Internal crimson optical storage bus rings + glowing central spindle
+crimson_core = union([
+  cyl(0.98, 0.12, segs=64, z0=0.28) | cut(cyl(0.42, 0.3, segs=40, z0=0.2)),
+  cyl(0.98, 0.12, segs=64, z0=0.72) | cut(cyl(0.42, 0.3, segs=40, z0=0.64)),
+  cyl(0.32, 1.18, segs=40, z0=-0.02)
 ])
-  | mat("stark_crimson", color=(0.86, 0.15, 0.19), metallic=0.85, roughness=0.22)
+  | mat("stark_crimson", color=(0.90, 0.13, 0.18), metallic=0.86, roughness=0.18)
 
-gold_rims = union([
-  cyl(1.22, 0.06, segs=48, z0=0.18) | cut(cyl(1.12, 0.2, segs=48, z0=0.10)),
-  cyl(1.22, 0.06, segs=48, z0=0.62) | cut(cyl(1.12, 0.2, segs=48, z0=0.54)),
-  cyl(1.22, 0.06, segs=48, z0=1.06) | cut(cyl(1.12, 0.2, segs=48, z0=0.98))
-])
-  | mat("brushed_gold", color=(0.86, 0.65, 0.26), metallic=0.95, roughness=0.20)
+# Machined gold clamping rims + 6 vertical structural tie-rods + top cap bolts
+_gold_rim = cyl(1.27, 0.065, segs=64, z0=0.0)
+  | cut(cyl(1.13, 0.2, segs=64, z0=-0.05))
+  | bevel(top_rim, 0.014, segs=2)
+
+_rod_angles = [k * 2 * pi / 6 for k in range(6)]
+_rods = [cyl(0.055, 1.16, segs=16, z0=0.00) | move(1.25 * cos(a), 1.25 * sin(a), 0.0) for a in _rod_angles]
+_caps = [cyl(0.09, 0.075, segs=6, z0=1.14) | move(1.25 * cos(a), 1.25 * sin(a), 0.0) for a in _rod_angles]
+
+gold_hardware = union([
+  _gold_rim | move(0, 0, 0.16),
+  _gold_rim | move(0, 0, 0.60),
+  _gold_rim | move(0, 0, 1.04)
+] + _rods + _caps)
+  | mat("brushed_gold", color=(0.90, 0.69, 0.28), metallic=0.96, roughness=0.16)

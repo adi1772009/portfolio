@@ -43,10 +43,21 @@ function SingleSkillModel({
         const mesh = child as THREE.Mesh
         if (mesh.material instanceof THREE.MeshStandardMaterial) {
           const mat = mesh.material.clone()
-          mat.envMapIntensity = 1.55
+          mat.envMapIntensity = 1.9
           if (mat.name.includes('crimson')) {
-            mat.emissive = new THREE.Color('#6a0d12')
-            mat.emissiveIntensity = 0.55
+            mat.emissive = new THREE.Color('#780d14')
+            mat.emissiveIntensity = 0.65
+            mat.roughness = 0.16
+            mat.metalness = 0.92
+          } else if (mat.name.includes('gold')) {
+            mat.metalness = 0.97
+            mat.roughness = 0.14
+          } else if (mat.name.includes('titanium')) {
+            mat.metalness = 0.96
+            mat.roughness = 0.16
+          } else if (mat.name.includes('obsidian')) {
+            mat.metalness = 0.92
+            mat.roughness = 0.22
           }
           mesh.material = mat
         }
@@ -172,35 +183,44 @@ export function SkillsPanorama3D() {
           toneMappingExposure: 1.32,
         }}
       >
-        <ambientLight intensity={0.44} color="#e2e5ec" />
-        <directionalLight position={[4, 6, 5]} intensity={2.7} color="#f7ebd2" />
-        <directionalLight position={[-5, 2, 1]} intensity={2.1} color="#ff3340" />
-        <pointLight position={[0, -2, 3]} intensity={1.7} color="#ff2432" distance={12} />
+        <ambientLight intensity={0.34} color="#e2e5ec" />
+        <directionalLight position={[4.5, 6.5, 5.2]} intensity={3.1} color="#fff2d6" />
+        <directionalLight position={[-5.2, 2.2, -1.5]} intensity={2.6} color="#ff2e3a" />
+        <directionalLight position={[0, -3.5, 4.0]} intensity={1.35} color="#ffd080" />
+        <pointLight position={[0, 1.8, 3.8]} intensity={1.6} color="#ffffff" distance={10} />
 
-        <Environment resolution={128} frames={1}>
+        <Environment resolution={256} frames={1}>
           <Lightformer
             form="rect"
-            intensity={2.6}
-            position={[0, 5, 3]}
+            intensity={3.4}
+            position={[0, 6, 3]}
             rotation={[Math.PI / 2.2, 0, 0]}
-            scale={[9, 4, 1]}
-            color="#f5e3be"
+            scale={[10, 4, 1]}
+            color="#fff2d6"
           />
           <Lightformer
             form="rect"
-            intensity={2.1}
+            intensity={2.6}
             position={[-6, 1.5, 0]}
             rotation={[0, Math.PI / 2, 0]}
-            scale={[6, 3, 1]}
+            scale={[6, 3.5, 1]}
             color="#ff2b38"
           />
           <Lightformer
             form="rect"
-            intensity={1.6}
-            position={[6, 1.5, 0]}
+            intensity={2.2}
+            position={[6, 1.5, 1]}
             rotation={[0, -Math.PI / 2, 0]}
-            scale={[6, 3, 1]}
-            color="#d9a441"
+            scale={[6, 3.5, 1]}
+            color="#f0c265"
+          />
+          <Lightformer
+            form="ring"
+            intensity={1.5}
+            position={[0, -4, 0]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            scale={10}
+            color="#4a5060"
           />
         </Environment>
 
