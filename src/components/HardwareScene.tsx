@@ -244,11 +244,21 @@ function ArcReactorRig({
     const learningEl = document.getElementById('learning')
     const footerEl = document.getElementById('contact')
 
-    // Disassemble progress: 0 at top of Hero -> 1 once About is centered
+    // Disassemble progress: 0 as Hero sits in view -> 1.0 completely right after #about finishes
     let openProgress = clamp01(p / 0.22)
     if (aboutEl) {
       const aRect = aboutEl.getBoundingClientRect()
-      openProgress = clamp01((vh * 0.85 - aRect.top) / (aRect.height * 0.8 + vh * 0.35))
+      const startTop = vh * 0.9
+      const dist = Math.max(1, aRect.height + vh * 0.25)
+      openProgress = clamp01((startTop - aRect.top) / dist)
+    }
+
+    // Track #skills visibility so the centered reactor expands fully right after #about
+    let inSkills = 0
+    if (skillsEl) {
+      const skRect = skillsEl.getBoundingClientRect()
+      const vis = Math.min(skRect.bottom, vh) - Math.max(skRect.top, 0)
+      inSkills = clamp01(vis / (vh * 0.45))
     }
 
     // Center 360° turn progress across #reactor-showcase
@@ -311,10 +321,10 @@ function ArcReactorRig({
       idleSpinRef.current += dt * 0.24
     }
 
-    // Smart space-aware expansion:
-    //   In side columns (limited space) -> compress exploded vertical spread slightly (0.72x)
-    //   In center #reactor-showcase (full screen) -> expand fully (1.0x)
-    const spreadFactor = 0.72 + 0.28 * inShowcase
+    // Space-aware expansion:
+    //   After #about (center #skills + #reactor-showcase) -> full 1.0x disassembly
+    //   In narrower side columns -> gently tucked to 0.82x so no layer clips
+    const spreadFactor = 0.82 + 0.18 * Math.max(inSkills, inShowcase)
 
     // Apply staggered mechanical transform for every GLB layer
     const total = Math.max(1, morphEntries.length - 1)
