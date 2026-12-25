@@ -56,7 +56,6 @@ function ArcReactorRig({
   const smoothScrollRef = useRef(0)
   const smoothXRef = useRef(1.95)
   const idleSpinRef = useRef(0)
-  const lastScrollValRef = useRef(0)
   const { size } = useThree()
 
   const { assembledRoot, morphEntries, normalizedScale } = useMemo(() => {
@@ -307,10 +306,8 @@ function ArcReactorRig({
       reducedMotion ? 1 : 1 - Math.exp(-dt * 5.0),
     )
 
-    // Track idle time: slowly revolve the Arc Reactor whenever the user stops scrolling
-    const scrollDelta = Math.abs(scrollRef.current - lastScrollValRef.current)
-    lastScrollValRef.current = scrollRef.current
-    if (!reducedMotion && scrollDelta < 0.0002) {
+    // Continuous slow idle rotation both when stopped and while scrolling
+    if (!reducedMotion) {
       idleSpinRef.current += dt * 0.24
     }
 
@@ -374,9 +371,14 @@ function ArcReactorRig({
     pivot.position.y = (isNarrow ? 0.15 : 0.06) + footerOffsetY
     pivot.scale.setScalar(responsiveScale)
     pivot.rotation.x = 0.34 + 0.24 * overallClosed + ptrY
-    // Full deterministic 360° (2*PI) turn during #reactor-showcase interlude + slow idle rotation when stopped!
+    // Continuous scroll-linked spin + full 360° showcase turn + steady idle rotation
     pivot.rotation.y =
-      -0.35 + spin360 * Math.PI * 2 + closeProgress * Math.PI * 0.65 + idleSpinRef.current + ptrX
+      -0.35 +
+      p * Math.PI * 2.0 +
+      spin360 * Math.PI * 2 +
+      closeProgress * Math.PI * 0.65 +
+      idleSpinRef.current +
+      ptrX
     pivot.rotation.z = 0
   })
 
