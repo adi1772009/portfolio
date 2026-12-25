@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
+import { AmbientBackdrop } from './components/AmbientBackdrop'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { HardwareScene } from './components/HardwareScene'
 import { PortfolioSections } from './components/PortfolioSections'
@@ -83,8 +84,11 @@ export default function App() {
   }, [])
 
   return (
-    <div ref={containerRef} className="relative min-h-screen bg-[#08070A] text-[#F4F4F5]">
-      {/* Persistent WebGL2 canvas rendering 4 GSAP-synced Sculta assemblies */}
+    <div ref={containerRef} className="relative min-h-screen bg-[#070B14] text-[#F1F5F9]">
+      {/* Multi-layered atmospheric obsidian-midnight backdrop */}
+      <AmbientBackdrop />
+
+      {/* Persistent WebGL2 canvas rendering the scroll-synced Arc Reactor */}
       <ErrorBoundary>
         <HardwareScene scrollRef={scrollRef} />
       </ErrorBoundary>

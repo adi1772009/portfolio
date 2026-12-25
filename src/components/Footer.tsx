@@ -18,7 +18,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="relative z-20 border-t border-[#D9A441]/20 bg-[#08070A]"
+      className="relative z-20 border-t border-[#E2B866]/20 bg-[#070B14]"
     >
       <div className="mx-auto max-w-[1280px] px-6 md:px-12 pt-20 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-[#D9A441]/15">

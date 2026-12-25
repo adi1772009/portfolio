@@ -397,14 +397,6 @@ export function HardwareScene({ scrollRef }: { scrollRef: MutableRefObject<numbe
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(48% 42% at 62% 46%, rgba(255,36,50,0.14) 0%, rgba(184,41,47,0.10) 38%, rgba(8,7,10,0.92) 76%, rgba(8,7,10,1) 100%)',
-        }}
-      />
-
       <Canvas
         shadows
         dpr={[1, 2]}

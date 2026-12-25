@@ -18,7 +18,7 @@ export function PortfolioSections() {
 
         <div className="my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
-            <div className="w-full h-[130px] sm:h-[170px] md:h-[200px] text-[#F4F4F5] -ml-1">
+            <div className="w-full h-[130px] sm:h-[170px] md:h-[200px] text-[#F1F5F9] -ml-1">
               <TechText
                 text={profile.name}
                 fontFamily="Chakra Petch"
@@ -26,8 +26,8 @@ export function PortfolioSections() {
                 fontSize={122}
                 letterSpacing={-0.045}
                 align="left"
-                color="#F4F4F5"
-                accentColor="#D9A441"
+                color="#F1F5F9"
+                accentColor="#E2B866"
                 reveal="letter"
                 dashLength={4}
                 dashGap={2}
@@ -106,7 +106,7 @@ export function PortfolioSections() {
         id="skills"
         className="mx-auto max-w-[1280px] px-6 md:px-12 py-16 md:py-20"
       >
-        <div className="gsap-reveal rounded-2xl border border-[#D9A441]/18 bg-[#08070A]/45 backdrop-blur-[3px] p-6 sm:p-8">
+        <div className="gsap-reveal rounded-2xl border border-[#E2B866]/20 bg-[#070B14]/45 backdrop-blur-[3px] p-6 sm:p-8">
           <div className="mb-4">
             <p className="font-mono-meta text-xs text-[#FF3B47] mb-2">Skills</p>
             <h2 className="font-display text-3xl sm:text-[2.5rem] font-medium leading-[1.1] text-[#F4F4F5]">
