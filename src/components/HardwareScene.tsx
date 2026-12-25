@@ -376,11 +376,18 @@ function ArcReactorRig({
       footerHide = overlap > 0.78
     }
 
+    // When open and only half the screen is available (side columns), stand the exploded stack straight upright
+    const inCenter = Math.max(inSkills, inShowcase)
+    const openAmount = 1 - overallClosed
+    const halfSpace = isNarrow ? 1 : clamp01(1 - inCenter)
+    const verticalFactor = openAmount * halfSpace
+    const baseTiltX = 0.34 + 0.24 * overallClosed
+
     pivot.visible = !footerHide
     pivot.position.x = smoothXRef.current
     pivot.position.y = (isNarrow ? 0.15 : 0.06) + footerOffsetY
     pivot.scale.setScalar(responsiveScale)
-    pivot.rotation.x = 0.34 + 0.24 * overallClosed + ptrY
+    pivot.rotation.x = THREE.MathUtils.lerp(baseTiltX, 0, verticalFactor) + ptrY
     // Continuous scroll-linked spin + full 360° showcase turn + steady idle rotation
     pivot.rotation.y =
       -0.35 +
