@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { AmbientBackdrop } from './components/AmbientBackdrop'
+import Galaxy from './components/Galaxy'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { HardwareScene } from './components/HardwareScene'
 import { PortfolioSections } from './components/PortfolioSections'
@@ -85,8 +85,26 @@ export default function App() {
 
   return (
     <div ref={containerRef} className="relative min-h-screen bg-[#070B14] text-[#F1F5F9]">
-      {/* Multi-layered atmospheric obsidian-midnight backdrop */}
-      <AmbientBackdrop />
+      {/* React Bits WebGL2 Galaxy starfield backdrop */}
+      <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <Galaxy
+          density={0.3}
+          glowIntensity={0.45}
+          flareIntensity={3}
+          starSpeed={0.5}
+          mouseRepulsion
+          clickWarp={false}
+          starColors={['#beb915', '#a90808']}
+          hueShift={110}
+          twinkleIntensity={0.7}
+          speed={1.5}
+          rotationSpeed={0.36}
+          layers={3}
+          repulsionStrength={2.5}
+          transparent={false}
+          backgroundColor="#070B14"
+        />
+      </div>
 
       {/* Persistent WebGL2 canvas rendering the scroll-synced Arc Reactor */}
       <ErrorBoundary>
