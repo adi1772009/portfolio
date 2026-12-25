@@ -51,14 +51,16 @@ function ArcReactorRig({
 }) {
   const gltf = useGLTF(MODEL_URL)
   const pivotRef = useRef<THREE.Group>(null)
+  const axisGroupRef = useRef<THREE.Group>(null)
   const coreLightRef = useRef<THREE.PointLight>(null)
+  const identityQuat = useMemo(() => new THREE.Quaternion(), [])
   const pointerRef = useRef({ x: 0, y: 0 })
   const smoothScrollRef = useRef(0)
   const smoothXRef = useRef(1.95)
   const idleSpinRef = useRef(0)
   const { size } = useThree()
 
-  const { assembledRoot, morphEntries, normalizedScale } = useMemo(() => {
+  const { assembledRoot, morphEntries, normalizedScale, verticalAlignQuat } = useMemo(() => {
     const clone = gltf.scene.clone(true)
 
     let assembled: THREE.Object3D | null = null
@@ -196,10 +198,23 @@ function ArcReactorRig({
       })
     }
 
+    // Compute exact quaternion that aligns the GLB's explosion axis (base -> screws) to world +Y (vertical)
+    const alignQuat = new THREE.Quaternion()
+    if (entries.length >= 2) {
+      const firstOpen = entries[0].openPos.clone().applyQuaternion(assembled.quaternion)
+      const lastOpen = entries[entries.length - 1].openPos.clone().applyQuaternion(assembled.quaternion)
+      const axisVec = lastOpen.sub(firstOpen)
+      if (axisVec.lengthSq() > 1e-6) {
+        axisVec.normalize()
+        alignQuat.setFromUnitVectors(axisVec, new THREE.Vector3(0, 1, 0))
+      }
+    }
+
     return {
       assembledRoot: assembled,
       morphEntries: entries,
       normalizedScale: normalizedScaleValue,
+      verticalAlignQuat: alignQuat,
     }
   }, [gltf.scene])
 
@@ -363,9 +378,6 @@ function ArcReactorRig({
     const ptrY = reducedMotion ? 0 : pointerRef.current.y * 0.05
 
     const showcaseBoost = 1 + inShowcase * 0.16
-    const responsiveScale =
-      (isNarrow ? 0.60 : 0.94) * normalizedScale * (0.86 + 0.14 * overallClosed) * showcaseBoost
-
     // Smoothly sink the reactor completely behind the solid footer as #contact enters view
     let footerOffsetY = 0
     let footerHide = false
@@ -376,12 +388,24 @@ function ArcReactorRig({
       footerHide = overlap > 0.78
     }
 
-    // When open and only half the screen is available (side columns), stand the exploded stack straight upright
+    // When open and only half the screen is available (side columns), align explosion axis straight vertical (+Y)
     const inCenter = Math.max(inSkills, inShowcase)
     const openAmount = 1 - overallClosed
     const halfSpace = isNarrow ? 1 : clamp01(1 - inCenter)
     const verticalFactor = openAmount * halfSpace
     const baseTiltX = 0.34 + 0.24 * overallClosed
+    const verticalFit = THREE.MathUtils.lerp(1, 0.78, verticalFactor)
+
+    const responsiveScale =
+      (isNarrow ? 0.60 : 0.94) *
+      normalizedScale *
+      (0.86 + 0.14 * overallClosed) *
+      showcaseBoost *
+      verticalFit
+
+    if (axisGroupRef.current) {
+      axisGroupRef.current.quaternion.slerpQuaternions(identityQuat, verticalAlignQuat, verticalFactor)
+    }
 
     pivot.visible = !footerHide
     pivot.position.x = smoothXRef.current
@@ -402,7 +426,9 @@ function ArcReactorRig({
   return (
     <group ref={pivotRef}>
       <pointLight ref={coreLightRef} position={[0, 0, 0]} color="#ff2432" intensity={3.6} distance={10} />
-      <primitive object={assembledRoot} />
+      <group ref={axisGroupRef}>
+        <primitive object={assembledRoot} />
+      </group>
     </group>
   )
 }
